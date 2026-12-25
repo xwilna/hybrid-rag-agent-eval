@@ -1,0 +1,817 @@
+{
+  "generated_at": "2026-12-25T14:05:29+00:00",
+  "dataset": {
+    "documents": 18,
+    "evaluation_questions": 16,
+    "answerable": 12,
+    "unanswerable": 4,
+    "languages": {
+      "en": 8,
+      "fa": 8
+    }
+  },
+  "configuration": {
+    "retrieval": "hybrid: BM25 + TF-IDF fused with Reciprocal Rank Fusion",
+    "rrf_k": 60,
+    "confidence_threshold": 0.4,
+    "top_k_search": 5,
+    "max_steps": 6,
+    "llm_rewrite": false,
+    "llm_used_for_eval": false,
+    "offline_by_default": true
+  },
+  "metrics": {
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "citation_accuracy": 1.0,
+    "answer_coverage": 1.0,
+    "abstention_accuracy": 1.0,
+    "false_answer_rate": 0.0,
+    "overall_decision_accuracy": 1.0
+  },
+  "definitions": {
+    "recall_at_3": "Share of answerable questions whose expected source document appears in the top 3 hybrid retrieval results (document-level recall).",
+    "mrr": "Mean Reciprocal Rank over answerable questions: mean of 1/rank of the first expected document in the full hybrid ranking (0 if not retrieved).",
+    "citation_accuracy": "Share of answerable questions whose final answer cites at least one existing, expected source document, cites no non-expected or unknown ID, and includes the matching inline [doc_id] marker.",
+    "answer_coverage": "Share of answerable questions for which the agent returned an answer instead of abstaining.",
+    "abstention_accuracy": "Share of unanswerable questions on which the agent correctly abstained (higher is better).",
+    "false_answer_rate": "Share of unanswerable questions on which the agent answered instead of abstaining (1 - abstention_accuracy; lower is better).",
+    "overall_decision_accuracy": "Share of all questions with the desired outcome: an answered answerable question with a correct citation, or a correctly abstained unanswerable question."
+  },
+  "by_language": {
+    "en": {
+      "questions": 8,
+      "answerable": 6,
+      "unanswerable": 2,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "citation_accuracy": 1.0,
+      "abstention_accuracy": 1.0,
+      "false_answer_rate": 0.0
+    },
+    "fa": {
+      "questions": 8,
+      "answerable": 6,
+      "unanswerable": 2,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "citation_accuracy": 1.0,
+      "abstention_accuracy": 1.0,
+      "false_answer_rate": 0.0
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What is Retrieval-Augmented Generation and why is it used?",
+      "language": "en",
+      "answerable": true,
+      "category": "definition",
+      "expected_doc_ids": [
+        "rag-overview"
+      ],
+      "retrieved_doc_ids": [
+        "rag-overview",
+        "retrieval-metrics",
+        "rrf",
+        "tool-calling-agent",
+        "hybrid-retrieval",
+        "extractive-vs-abstractive",
+        "bm25",
+        "abstention"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "rag-overview",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "retrieval-metrics",
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "doc_id": "rrf",
+          "score": 0.031746
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.574622,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "rag-overview"
+      ],
+      "inline_citation_ids": [
+        "rag-overview"
+      ],
+      "citation_correct": true,
+      "answer": "Retrieval-Augmented Generation (RAG) combines an information retriever with a text generator. [rag-overview]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q02",
+      "question": "What do k1 and b control in Okapi BM25?",
+      "language": "en",
+      "answerable": true,
+      "category": "parameters",
+      "expected_doc_ids": [
+        "bm25"
+      ],
+      "retrieved_doc_ids": [
+        "bm25",
+        "hybrid-retrieval",
+        "rrf"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "bm25",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "hybrid-retrieval",
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "doc_id": "rrf",
+          "score": 0.031746
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.797592,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "bm25"
+      ],
+      "inline_citation_ids": [
+        "bm25"
+      ],
+      "citation_correct": true,
+      "answer": "Okapi BM25 is a bag-of-words ranking function that scores a document for a query by summing an inverse document frequency weight for each query term. Term frequency is saturated with the parameter k1: increasing k1 lets repeated terms matter more, and typical values lie between 1.2 and 2.0. The parameter b controls length normalization from 0 (no normalization) to 1 (full normalization); a common default is b = 0.75. [bm25]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q03",
+      "question": "How does Reciprocal Rank Fusion combine ranked lists from multiple retrievers?",
+      "language": "en",
+      "answerable": true,
+      "category": "method",
+      "expected_doc_ids": [
+        "rrf"
+      ],
+      "retrieved_doc_ids": [
+        "rrf",
+        "hybrid-retrieval",
+        "retrieval-metrics",
+        "rag-overview",
+        "bm25",
+        "pytest",
+        "tfidf",
+        "openai-compatible-api",
+        "abstention",
+        "rag-limitations"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "rrf",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "hybrid-retrieval",
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "doc_id": "retrieval-metrics",
+          "score": 0.031746
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.509247,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "rrf"
+      ],
+      "inline_citation_ids": [
+        "rrf"
+      ],
+      "citation_correct": true,
+      "answer": "Reciprocal Rank Fusion (RRF) combines several ranked lists without using their raw scores. [rrf]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q04",
+      "question": "Why does combining lexical and semantic retrieval help search?",
+      "language": "en",
+      "answerable": true,
+      "category": "comparison",
+      "expected_doc_ids": [
+        "hybrid-retrieval"
+      ],
+      "retrieved_doc_ids": [
+        "hybrid-retrieval",
+        "tool-calling-agent",
+        "rag-overview",
+        "rrf",
+        "abstention",
+        "rag-limitations",
+        "persian-normalization",
+        "retrieval-metrics",
+        "bm25"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "hybrid-retrieval",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "tool-calling-agent",
+          "score": 0.032002
+        },
+        {
+          "rank": 3,
+          "doc_id": "rag-overview",
+          "score": 0.032002
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.759197,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "hybrid-retrieval"
+      ],
+      "inline_citation_ids": [
+        "hybrid-retrieval"
+      ],
+      "citation_correct": true,
+      "answer": "Lexical retrieval such as BM25 matches exact terms, acronyms, and rare identifiers, while dense or vector retrieval captures semantic similarity and paraphrases. Combining lexical and semantic signals usually helps search robustness when queries mix exact names with natural-language descriptions. [hybrid-retrieval]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q05",
+      "question": "How should Persian text be normalized before indexing?",
+      "language": "en",
+      "answerable": true,
+      "category": "method",
+      "expected_doc_ids": [
+        "persian-normalization"
+      ],
+      "retrieved_doc_ids": [
+        "persian-normalization",
+        "chunking",
+        "pytest",
+        "tfidf",
+        "rag-overview",
+        "citations"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "persian-normalization",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "chunking",
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "doc_id": "pytest",
+          "score": 0.031498
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.510943,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "persian-normalization"
+      ],
+      "inline_citation_ids": [
+        "persian-normalization"
+      ],
+      "citation_correct": true,
+      "answer": "Persian search pipelines normalize text before tokenization to make spelling variants match. [persian-normalization]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q06",
+      "question": "How does a RAG agent decide to abstain when evidence is weak?",
+      "language": "en",
+      "answerable": true,
+      "category": "method",
+      "expected_doc_ids": [
+        "abstention"
+      ],
+      "retrieved_doc_ids": [
+        "abstention",
+        "extractive-vs-abstractive",
+        "tool-calling-agent",
+        "fastapi",
+        "rag-limitations",
+        "citations",
+        "rag-overview",
+        "chunking"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "abstention",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "extractive-vs-abstractive",
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "doc_id": "tool-calling-agent",
+          "score": 0.031746
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.717935,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "abstention"
+      ],
+      "inline_citation_ids": [
+        "abstention"
+      ],
+      "citation_correct": true,
+      "answer": "A RAG agent can decide to abstain when the evidence is weak: retrieval confidence below a threshold signals that the top document does not support the question well enough. [abstention]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q07",
+      "question": "ادغام رتبه معکوس (RRF) چگونه رتبه‌ها را ترکیب می‌کند؟",
+      "language": "fa",
+      "answerable": true,
+      "category": "method",
+      "expected_doc_ids": [
+        "rrf"
+      ],
+      "retrieved_doc_ids": [
+        "rrf",
+        "hybrid-retrieval",
+        "bm25",
+        "retrieval-metrics",
+        "pytest",
+        "tfidf",
+        "rag-overview",
+        "abstention"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "rrf",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "hybrid-retrieval",
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "doc_id": "bm25",
+          "score": 0.031746
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.776367,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "rrf"
+      ],
+      "inline_citation_ids": [
+        "rrf"
+      ],
+      "citation_correct": true,
+      "answer": "ادغام رتبه معکوس (RRF) چند فهرست رتبه‌بندی‌شده را بدون استفاده از امتیاز خام آن‌ها ترکیب می‌کند. [rrf]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q08",
+      "question": "پارامتر b در BM25 چه نقشی در نرمال‌سازی طول سند دارد؟",
+      "language": "fa",
+      "answerable": true,
+      "category": "parameters",
+      "expected_doc_ids": [
+        "bm25"
+      ],
+      "retrieved_doc_ids": [
+        "bm25",
+        "persian-normalization",
+        "hybrid-retrieval",
+        "rrf",
+        "pytest",
+        "chunking",
+        "tfidf",
+        "github-actions-ci",
+        "retrieval-metrics",
+        "abstention",
+        "fastapi",
+        "extractive-vs-abstractive",
+        "citations",
+        "rag-limitations",
+        "tool-calling-agent"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "bm25",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "persian-normalization",
+          "score": 0.032002
+        },
+        {
+          "rank": 3,
+          "doc_id": "hybrid-retrieval",
+          "score": 0.031754
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.642312,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "bm25"
+      ],
+      "inline_citation_ids": [
+        "bm25"
+      ],
+      "citation_correct": true,
+      "answer": "اوکاپی BM25 یک تابع رتبه‌بندی کیسه‌ای‌واژه است که سند را برای یک پرسش با جمع کردن وزن معکوس فراوانی سند برای هر واژهٔ پرسش امتیاز می‌دهد. پارامتر b نرمال‌سازی طول را از 0 (بدون نرمال‌سازی) تا 1 (نرمال‌سازی کامل) کنترل می‌کند و مقدار پیش‌فرض رایج آن b = 0.75 است. [bm25]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q09",
+      "question": "چرا پاسخ‌های RAG باید به منابع ارجاع دهند؟",
+      "language": "fa",
+      "answerable": true,
+      "category": "rationale",
+      "expected_doc_ids": [
+        "citations"
+      ],
+      "retrieved_doc_ids": [
+        "citations",
+        "rag-overview",
+        "abstention",
+        "rag-limitations",
+        "chunking",
+        "extractive-vs-abstractive",
+        "fastapi",
+        "tool-calling-agent",
+        "pytest",
+        "retrieval-metrics",
+        "openai-compatible-api"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "citations",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "rag-overview",
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "doc_id": "abstention",
+          "score": 0.031746
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.744023,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "citations"
+      ],
+      "inline_citation_ids": [
+        "citations"
+      ],
+      "citation_correct": true,
+      "answer": "استناد پاسخ RAG را قابل بررسی می‌کند: خواننده می‌تواند منبع ارجاع‌شده را باز کند و ببیند آیا آن جمله در منبع آمده است. پاسخ‌ها حتی وقتی متن روان است باید به منابع ارجاع دهند، چون روانی متن به‌تنهایی شاهد نیست. [citations]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q10",
+      "question": "معیارهای Recall@k و MRR چه چیزی را در ارزیابی بازیابی می‌سنجند؟",
+      "language": "fa",
+      "answerable": true,
+      "category": "definition",
+      "expected_doc_ids": [
+        "retrieval-metrics"
+      ],
+      "retrieved_doc_ids": [
+        "retrieval-metrics",
+        "rrf",
+        "rag-limitations",
+        "extractive-vs-abstractive",
+        "abstention",
+        "hybrid-retrieval",
+        "rag-overview",
+        "chunking",
+        "citations",
+        "tool-calling-agent"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "retrieval-metrics",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "rrf",
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "doc_id": "rag-limitations",
+          "score": 0.031746
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.79337,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "retrieval-metrics"
+      ],
+      "inline_citation_ids": [
+        "retrieval-metrics"
+      ],
+      "citation_correct": true,
+      "answer": "Recall@k برای یک سند مرتبط، وقتی آن سند در k نتیجهٔ نخست بازیابی بیاید 1 و در غیر این صورت 0 است؛ برای چند سند مرتبط، نسبت سندهای مرتبط یافته‌شده در k نتیجهٔ نخست است. Recall@3 برای قرار گرفتن منبع درست در جایی میان سه جایگاه نخست ارزش قائل است، در حالی که MRR قرار گرفتن آن در جایگاه اول را پاداش می‌دهد. این معیارها بازیاب را پیش از تولید پاسخ می‌سنجند و در ارزیابی استاندارد بازیابی اطلاعات رایج‌اند. [retrieval-metrics]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q11",
+      "question": "برای جست‌وجوی فارسی چه نرمال‌سازی‌هایی لازم است؟",
+      "language": "fa",
+      "answerable": true,
+      "category": "method",
+      "expected_doc_ids": [
+        "persian-normalization"
+      ],
+      "retrieved_doc_ids": [
+        "persian-normalization",
+        "pytest",
+        "bm25",
+        "extractive-vs-abstractive",
+        "chunking",
+        "hybrid-retrieval",
+        "rag-limitations",
+        "openai-compatible-api",
+        "tfidf",
+        "github-actions-ci",
+        "fastapi"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "persian-normalization",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "pytest",
+          "score": 0.032002
+        },
+        {
+          "rank": 3,
+          "doc_id": "bm25",
+          "score": 0.032002
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.519058,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "persian-normalization"
+      ],
+      "inline_citation_ids": [
+        "persian-normalization"
+      ],
+      "citation_correct": true,
+      "answer": "خط لوله‌های جست‌وجوی فارسی پیش از توکن‌بندی متن را نرمال‌سازی می‌کنند تا صورت‌های نوشتاری گوناگون یک واژه با هم تطبیق کنند. [persian-normalization]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q12",
+      "question": "تفاوت پاسخ استخراجی و انتزاعی در RAG چیست؟",
+      "language": "fa",
+      "answerable": true,
+      "category": "comparison",
+      "expected_doc_ids": [
+        "extractive-vs-abstractive"
+      ],
+      "retrieved_doc_ids": [
+        "extractive-vs-abstractive",
+        "citations",
+        "pytest",
+        "rag-overview",
+        "abstention",
+        "tool-calling-agent",
+        "rag-limitations",
+        "chunking",
+        "openai-compatible-api",
+        "fastapi",
+        "retrieval-metrics"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "extractive-vs-abstractive",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "citations",
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "doc_id": "pytest",
+          "score": 0.031498
+        }
+      ],
+      "first_relevant_rank": 1,
+      "recall_at_3": true,
+      "reciprocal_rank": 1.0,
+      "confidence": 0.525375,
+      "answered": true,
+      "abstained": false,
+      "citations": [
+        "extractive-vs-abstractive"
+      ],
+      "inline_citation_ids": [
+        "extractive-vs-abstractive"
+      ],
+      "citation_correct": true,
+      "answer": "پاسخ استخراجی جمله‌های کامل را از قطعه‌های بازیابی‌شده انتخاب یا کپی می‌کند، در حالی که پاسخ انتزاعی را یک مدل زبانی با واژه‌های تازه تولید می‌کند. [extractive-vs-abstractive]",
+      "mode": "extractive",
+      "trace_steps": 4
+    },
+    {
+      "id": "q13",
+      "question": "Who won the 2022 FIFA World Cup?",
+      "language": "en",
+      "answerable": false,
+      "category": "out_of_scope",
+      "expected_doc_ids": [],
+      "retrieved_doc_ids": [],
+      "retrieved_top3": [],
+      "first_relevant_rank": null,
+      "recall_at_3": null,
+      "reciprocal_rank": null,
+      "confidence": 0.0,
+      "answered": false,
+      "abstained": true,
+      "citations": [],
+      "inline_citation_ids": [],
+      "citation_correct": null,
+      "answer": "I do not have enough evidence in the knowledge base to answer this question confidently.",
+      "mode": "abstain",
+      "trace_steps": 2
+    },
+    {
+      "id": "q14",
+      "question": "What is the boiling point of mercury in Celsius?",
+      "language": "en",
+      "answerable": false,
+      "category": "out_of_scope",
+      "expected_doc_ids": [],
+      "retrieved_doc_ids": [],
+      "retrieved_top3": [],
+      "first_relevant_rank": null,
+      "recall_at_3": null,
+      "reciprocal_rank": null,
+      "confidence": 0.0,
+      "answered": false,
+      "abstained": true,
+      "citations": [],
+      "inline_citation_ids": [],
+      "citation_correct": null,
+      "answer": "I do not have enough evidence in the knowledge base to answer this question confidently.",
+      "mode": "abstain",
+      "trace_steps": 2
+    },
+    {
+      "id": "q15",
+      "question": "پایتخت کشور استرالیا کدام شهر است؟",
+      "language": "fa",
+      "answerable": false,
+      "category": "out_of_scope",
+      "expected_doc_ids": [],
+      "retrieved_doc_ids": [],
+      "retrieved_top3": [],
+      "first_relevant_rank": null,
+      "recall_at_3": null,
+      "reciprocal_rank": null,
+      "confidence": 0.0,
+      "answered": false,
+      "abstained": true,
+      "citations": [],
+      "inline_citation_ids": [],
+      "citation_correct": null,
+      "answer": "شواهد کافی در پایگاه دانش برای پاسخ مطمئن به این پرسش وجود ندارد.",
+      "mode": "abstain",
+      "trace_steps": 2
+    },
+    {
+      "id": "q16",
+      "question": "نویسنده کتاب صد سال تنهایی کیست؟",
+      "language": "fa",
+      "answerable": false,
+      "category": "out_of_scope",
+      "expected_doc_ids": [],
+      "retrieved_doc_ids": [
+        "rrf",
+        "citations"
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "doc_id": "rrf",
+          "score": 0.032787
+        },
+        {
+          "rank": 2,
+          "doc_id": "citations",
+          "score": 0.032258
+        }
+      ],
+      "first_relevant_rank": null,
+      "recall_at_3": null,
+      "reciprocal_rank": null,
+      "confidence": 0.128113,
+      "answered": false,
+      "abstained": true,
+      "citations": [],
+      "inline_citation_ids": [],
+      "citation_correct": null,
+      "answer": "شواهد کافی در پایگاه دانش برای پاسخ مطمئن به این پرسش وجود ندارد.",
+      "mode": "abstain",
+      "trace_steps": 2
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{"id": "q01", "question": "What is Retrieval-Augmented Generation and why is it used?", "language": "en", "answerable": true, "expected_doc_ids": ["rag-overview"], "category": "definition"}
+{"id": "q02", "question": "What do k1 and b control in Okapi BM25?", "language": "en", "answerable": true, "expected_doc_ids": ["bm25"], "category": "parameters"}
+{"id": "q03", "question": "How does Reciprocal Rank Fusion combine ranked lists from multiple retrievers?", "language": "en", "answerable": true, "expected_doc_ids": ["rrf"], "category": "method"}
+{"id": "q04", "question": "Why does combining lexical and semantic retrieval help search?", "language": "en", "answerable": true, "expected_doc_ids": ["hybrid-retrieval"], "category": "comparison"}
+{"id": "q05", "question": "How should Persian text be normalized before indexing?", "language": "en", "answerable": true, "expected_doc_ids": ["persian-normalization"], "category": "method"}
+{"id": "q06", "question": "How does a RAG agent decide to abstain when evidence is weak?", "language": "en", "answerable": true, "expected_doc_ids": ["abstention"], "category": "method"}
+{"id": "q07", "question": "ادغام رتبه معکوس (RRF) چگونه رتبه‌ها را ترکیب می‌کند؟", "language": "fa", "answerable": true, "expected_doc_ids": ["rrf"], "category": "method"}
+{"id": "q08", "question": "پارامتر b در BM25 چه نقشی در نرمال‌سازی طول سند دارد؟", "language": "fa", "answerable": true, "expected_doc_ids": ["bm25"], "category": "parameters"}
+{"id": "q09", "question": "چرا پاسخ‌های RAG باید به منابع ارجاع دهند؟", "language": "fa", "answerable": true, "expected_doc_ids": ["citations"], "category": "rationale"}
+{"id": "q10", "question": "معیارهای Recall@k و MRR چه چیزی را در ارزیابی بازیابی می‌سنجند؟", "language": "fa", "answerable": true, "expected_doc_ids": ["retrieval-metrics"], "category": "definition"}
+{"id": "q11", "question": "برای جست‌وجوی فارسی چه نرمال‌سازی‌هایی لازم است؟", "language": "fa", "answerable": true, "expected_doc_ids": ["persian-normalization"], "category": "method"}
+{"id": "q12", "question": "تفاوت پاسخ استخراجی و انتزاعی در RAG چیست؟", "language": "fa", "answerable": true, "expected_doc_ids": ["extractive-vs-abstractive"], "category": "comparison"}
+{"id": "q13", "question": "Who won the 2022 FIFA World Cup?", "language": "en", "answerable": false, "expected_doc_ids": [], "category": "out_of_scope"}
+{"id": "q14", "question": "What is the boiling point of mercury in Celsius?", "language": "en", "answerable": false, "expected_doc_ids": [], "category": "out_of_scope"}
+{"id": "q15", "question": "پایتخت کشور استرالیا کدام شهر است؟", "language": "fa", "answerable": false, "expected_doc_ids": [], "category": "out_of_scope"}
+{"id": "q16", "question": "نویسنده کتاب صد سال تنهایی کیست؟", "language": "fa", "answerable": false, "expected_doc_ids": [], "category": "out_of_scope"}
